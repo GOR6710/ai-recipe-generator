@@ -1,0 +1,26 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Recipe {
+  id          String   @id @default(uuid())
+  sessionId   String   @default(cuid())
+  title       String
+  ingredients Json
+  instructions Json
+  nutrition   Json
+  prepTime    Int
+  cookTime    Int
+  servings    Int
+  dietType    String   @default("regular")
+  isSaved     Boolean  @default(false)
+  createdAt   DateTime @default(now())
+
+  @@index([sessionId])
+  @@index([isSaved])
+}
